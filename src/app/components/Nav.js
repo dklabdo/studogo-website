@@ -1,9 +1,5 @@
 "use client";
-
-import "aos/dist/aos.css";
-import AOS from "aos";
-import { useEffect } from "react";
-import { ChartAreaIcon, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { ChevronRight, Languages, LogOut, MenuIcon, X } from "lucide-react";
 import Image from "next/image";
 import React, { useState } from "react";
 import {
@@ -16,193 +12,92 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar";
 
-import Chart from "../ui/Chart";
-import { useTranslations } from "next-intl";
-
-function Nav({ isSearch = true }) {
-  const [opensearch, setopensearch] = useState(false);
-  const t = useTranslations("nav");
-
-  function handleOpenSearch() {
-    setopensearch(true);
-    const element = document.getElementById("products");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      // Optional: update the URL hash without refreshing
-      history.pushState(null, null, "#products");
-    }
-  }
-
+function Nav() {
+  const [show, setshow] = useState(false);
   return (
-    <nav
-      dir="ltr"
-      className={` fixed ${
-        isSearch ? "top-12 lg:top-[60px]" : "top-0"
-      } left-0 z-50 bg-white w-full border-b-[1.5px] border-gray-300 py-4 flex px-4 md:px-8 justify-between items-center `}
-    >
-      {opensearch ? (
-        <div className="flex bg-gray-100 rounded-lg py-1 w-full items-center  ">
-          <input
-            type="text"
-            placeholder="Search..."
-            className=" px-4 py-2 w-full outline-none bg-transparent "
-          />
+    <div className="w-full z-30 max-w-screen m-0 p-0 fixed left-0 right-0 top-0 flex flex-col border-b-[.6px] border-gray-300 backdrop-blur-lg">
+      <div className="w-full   flex items-center px-2 md:px-5 justify-between  h-20    ">
+        <div>
+          {" "}
+          <Image src="/logo.svg" width={32} height={40} alt="...." />{" "}
+        </div>
+        <ul className=" hidden lg:flex pl-8 gap-6">
+          <li className=" text-gray-300 hover:text-primary cursor-pointer ">
+            Home
+          </li>
+          <li className=" text-gray-300 hover:text-primary cursor-pointer ">
+            About
+          </li>
+          <li className=" text-gray-300 hover:text-primary cursor-pointer ">
+            Services
+          </li>
+          <li className=" text-gray-300 hover:text-primary cursor-pointer ">
+            Contact
+          </li>
+        </ul>
+        <div className="items-center flex  gap-1 ">
+          <button className="text-sm hidden lg:flex cursor-pointer font-light rounded-lg hover:bg-white hover:text-black px-3 py-2 text-white   gap-1 items-center  ">
+            Login <LogOut size={17} />{" "}
+          </button>
+          <Menubar className="p-0 scale-90">
+            <MenubarMenu className="bg-white">
+              <MenubarTrigger className="p-0 bg-white">
+                <button className="text-sm transition-all cursor-pointer font-light rounded-md text-black px-3 py-2  flex-row-reverse flex gap-1 items-center  ">
+                  {" "}
+                  <Languages size={16} />{" "}
+                </button>
+              </MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem className={"cursor-pointer"}>English</MenubarItem>
+                <MenubarSeparator />
+                <MenubarItem className={"cursor-pointer"}>Arabic</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          </Menubar>
           <button
-            onClick={() => setopensearch(false)}
-            className=" pr-3 py-2  text-gray-900 rounded-r  "
+            onClick={() => setshow(!show)}
+            className="text-sm scale-90 bg-white lg:hidden transition-all cursor-pointer font-light rounded-md text-black px-2 py-2  flex-row-reverse flex gap-1 items-center  "
           >
             {" "}
-            <X />{" "}
+            {show ? <X size={20} /> : <MenuIcon size={20} />}
           </button>
         </div>
-      ) : (
-        <>
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            width={100}
-            height={50}
-            className=" md:mr-12 lg:mr-32 hidden md:block "
-          />
-          <Image
-            src="/logo2.svg"
-            alt="Logo"
-            width={40}
-            height={40}
-            className="scale-150 rounded-xl md:hidden "
-          />
-          <ul className="hidden md:flex  items-center lg:gap-10 gap-4 px-3 ">
-            <a
-              href="/#home"
-              className=" transition  hover:underline text-gray-800 hover:text-primary cursor-pointer "
-            >
-              {t("home")}
-            </a>
-
-            <a
-              href="/#products"
-              className=" transition hover:underline text-gray-800 hover:text-primary cursor-pointer "
-            >
-              {t("products")}
-            </a>
-            <a
-              href="/#sub"
-              className=" transition hover:underline text-gray-800 hover:text-primary cursor-pointer "
-            >
-              {t("subscription")}
-            </a>
-            <a
-              href="/#contact"
-              className=" transition hover:underline text-gray-800 hover:text-primary cursor-pointer "
-            >
-              {t("contact")}
-            </a>
+      </div>
+      {show && (
+        <div className="max-w-screen w-full h-[200px] ">
+          <ul className=" px-5 pt-5 flex  flex-col gap-3  ">
+            <li className="flex group  justify-between text-gray-300 hover:text-primary cursor-pointer ">
+              Home{" "}
+              <ChevronRight
+                size={22}
+                className="text-gray-300 group-hover:text-primary "
+              />
+            </li>
+            <li className="flex group justify-between text-gray-300 hover:text-primary cursor-pointer ">
+              About{" "}
+              <ChevronRight
+                size={22}
+                className="text-gray-300 group-hover:text-primary"
+              />
+            </li>
+            <li className="flex group justify-between text-gray-300 hover:text-primary cursor-pointer ">
+              Services{" "}
+              <ChevronRight
+                size={22}
+                className="text-gray-300 group-hover:text-primary"
+              />
+            </li>
+            <li className="flex group justify-between text-gray-300 hover:text-primary cursor-pointer ">
+              Contact{" "}
+              <ChevronRight
+                size={22}
+                className="text-gray-300 group-hover:text-primary"
+              />
+            </li>
           </ul>
-          <br />
-          <div className="flex  items-center md:gap-2 ">
-            {isSearch && (
-              <div className="hidden md:flex bg-gray-100 rounded-lg py-1  items-center  ">
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  className=" px-4 py-2 outline-none bg-transparent "
-                />
-                <button className=" pr-3 py-2  text-gray-900 rounded-r  ">
-                  {" "}
-                  <Search />{" "}
-                </button>
-              </div>
-            )}
-            {isSearch && (
-              <button
-                onClick={() => handleOpenSearch()}
-                className=" md:hidden py-2  text-gray-900 rounded-r  "
-              >
-                {" "}
-                <Search />{" "}
-              </button>
-            )}
-            <Menubar className="border-none shadow-none  outline-none ">
-              <MenubarMenu>
-                <MenubarTrigger className=" p-0 outline-none border-none ">
-                  <button className="bg-white border-none outline-none px-2 ">
-                    {" "}
-                    <ShoppingCart />{" "}
-                  </button>
-                </MenubarTrigger>
-                <MenubarContent className="p-0 shadow-lg mr-2 md:mr-6 mt-5 shadow-gray-200 border-none  ">
-                  <MenubarItem
-                    onSelect={(e) => {
-                      e.preventDefault();
-                    }}
-                    className="bg-white p-0 "
-                  >
-                    <Chart />
-                  </MenubarItem>
-                </MenubarContent>
-              </MenubarMenu>
-            </Menubar>
-            <Menubar className="border-none md:hidden scale-95 outline-none ">
-              <MenubarMenu className="border-none outline-none ">
-                <MenubarTrigger className="p-0 border-none outline-none ">
-                  {" "}
-                  <button className="  bg-white outline-none border-none py-2  text-gray-900 rounded-r  ">
-                    {" "}
-                    <Menu />{" "}
-                  </button>{" "}
-                </MenubarTrigger>
-                <MenubarContent className="text-gray-800 mr-6 p-2 border-none bg-white ">
-                  <MenubarItem>
-                    <a
-                      href="/#home"
-                      className="hover:bg-primary w-full text-center hover:text-white "
-                    >
-                      {t("home")}
-                    </a>
-                  </MenubarItem>
-                  <MenubarSeparator />
-                  <MenubarItem>
-                    <a
-                      href="/#products"
-                      className="hover:bg-primary w-full text-center hover:text-white "
-                    >
-                      {t("products")}
-                    </a>
-                  </MenubarItem>
-                  <MenubarSeparator />
-                  <MenubarItem>
-                    <a
-                      href="/#top"
-                      className="hover:bg-primary w-full text-center hover:text-white "
-                    >
-                      {t("topSales")}
-                    </a>
-                  </MenubarItem>
-                  <MenubarSeparator />
-                  <MenubarItem>
-                    <a
-                      href="/#sub"
-                      className="hover:bg-primary w-full text-center hover:text-white "
-                    >
-                      {t("subscription")}
-                    </a>
-                  </MenubarItem>
-                  <MenubarSeparator />
-                  <MenubarItem>
-                    <a
-                      href="/#contact"
-                      className="hover:bg-primary w-full text-center hover:text-white "
-                    >
-                      {t("contact")}
-                    </a>
-                  </MenubarItem>
-                </MenubarContent>
-              </MenubarMenu>
-            </Menubar>
-          </div>
-        </>
+        </div>
       )}
-    </nav>
+    </div>
   );
 }
 

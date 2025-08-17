@@ -21,7 +21,7 @@ const ebGaramond = EB_Garamond({
 
 
 export const metadata = {
-  title: "Ephyre",
+  title: "Studigo",
 };
 
 export default function RootLayout({ children }) {

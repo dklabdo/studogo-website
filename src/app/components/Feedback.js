@@ -1,52 +1,68 @@
-import "aos/dist/aos.css";
-
-import { useTranslations } from "next-intl";
-import React from "react";
+"use client";
+import React, { useRef } from "react";
+import { ChevronLeft, ChevronRight, MessageSquareQuote } from "lucide-react";
 
 function Feedback() {
-  const t = useTranslations("feedback");
+  const scrollRef = useRef(null);
 
+  const scrollLeft = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: -330, behavior: "smooth" });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: 330, behavior: "smooth" });
+    }
+  };
   return (
-    <div
-      data-aos="zoom-in"
-      id="contact"
-      className="py-8 md:py-16 bg-primary mt-10 md:px-12 lg:rounded-lg w-full lg:container lg:mx-auto "
-    >
-      <div className="flex flex-col gap-4 scale-95 py-10 p-3 md:p-6   w-full bg-white rounded-md h-full  ">
-        <div className="w-full flex flex-col gap-3">
-          <h2 className="text-2xl pt-4 font-semibold text-gray-800  ">
-            {t("title")}
-          </h2>
-          <p className="text-gray-600  ">{t("text")}</p>
-        </div>
-        <div className=" w-full flex flex-col gap-3  ">
-          <div className=" w-full flex gap-3 items-center  ">
-            <input
-              type="text"
-              placeholder={t("name")}
-              className="w-full p-[10px] border border-gray-300 rounded-md focus:outline-none focus:border-primary "
-            />
-            <button
-              type="submit"
-              className="px-4 hidden md:block py-[11px] bg-primary  text-white rounded-md hover:bg-primary-dark "
-            >
-              {t("send")}
-            </button>
-          </div>
-          <div className=" w-full py-2 ">
-            <textarea
-              placeholder={t("input")}
-              className="w-full p-[10px] border border-gray-300 rounded-md focus:outline-none focus:border-primary h-32 resize-none "
-            ></textarea>
-          </div>
-          <button
-            type="submit"
-            className="px-4  md:hidden py-[11px] bg-primary text-white rounded-md hover:bg-primary-dark "
-          >
-            {t("send")}
-          </button>
-        </div>
+    <div className=" w-full py-12 mt-16 flex flex-col gap-12   ">
+      <h2 className=" w-full text-center text-3xl font-medium text-white ">
+        {" "}
+        Student feedback{" "}
+      </h2>
+      <div ref={scrollRef} className="px-6 my-scrollable-div w-full flex gap-5 overflow-x-auto ">
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
+        <FeedbackCard />
       </div>
+      <div className=" hidden md:flex w-full justify-between px-6 items-center " >
+        <button
+          onClick={() => scrollLeft()}
+          className="text-white bg-primary px-2 py-2 rounded-3xl"
+        >
+         <ChevronLeft />
+        </button>
+        <button
+          onClick={() => scrollRight()}
+          className="text-white bg-primary px-2 py-2 rounded-3xl"
+        >
+          <ChevronRight />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function FeedbackCard() {
+  return (
+    <div className="flex border-[1px] border-bg flex-col justify-between min-w-64 w-64 h-80 py-8 p-3 rounded-lg bg-primary text-white ">
+      <MessageSquareQuote size={35} className="text-white" />
+      <p className=" line-clamp-6  text-sm font-extralight ">
+        {" "}
+        I must explain to you how all this mistaken . Tdea of denouncing
+        pleasure and praising pain was born and I will give you a complete
+        account of the system and expound{" "}
+      </p>
+      <h2 className=" font-medium text-lg ">Sayah abdelilah</h2>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
 @theme {
   --font-size-sm: clamp(0.4rem, 0.12vw + 0.3rem, 0.65rem);
   --font-size-base: clamp(1rem, 0.3vw + 0.79rem, 1.1rem);
@@ -12,9 +11,9 @@
   --font-size-4xl: clamp(3.05rem, 3.54vw + 2.17rem, 5rem);
   --font-size-5xl: clamp(3.81rem, 5.18vw + 2.52rem, 6.66rem);
   --font-size-6xl: clamp(4.77rem, 7.48vw + 2.9rem, 8.88rem);
-  --color-primary: #fe0000;
   --color-primary-dark: #012322;
-  --color-bg: #fffcf5;
+  --color-bg: #d9d9d9;
+  --color-main: "#E44320";
   --color-accent: #191919;
 }
 
@@ -31,7 +30,7 @@
   --card-foreground: oklch(0.13 0.028 261.692);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.13 0.028 261.692);
-  --primary: #023632;
+  --primary: #e44320;
   --primary-foreground: oklch(0.985 0.002 247.839);
   --secondary: oklch(0.967 0.003 264.542);
   --secondary-foreground: oklch(0.21 0.034 264.665);
@@ -73,8 +72,9 @@
 }
 
 body {
-  background: rgb(255, 255, 255);
-  overflow-y: auto;
+  background: #1c1718;
+  overflow-y: hidden;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -91,11 +91,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: white; /* Track color */
+  background: #1c1718; /* Track color */
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #d7d7d7; /* Scrollbar color */
+  background-color: #e44320; /* Scrollbar color */
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -267,8 +267,6 @@ body {
   color: #ffa723;
 }
 
-
-
 .scrollbar-thin-white {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -289,4 +287,22 @@ body {
 .scrollbar-thin-white::-webkit-scrollbar-thumb {
   background-color: white;
   border-radius: 10px;
+}
+
+
+
+
+.my-scrollable-div {
+  overflow: auto; /* or scroll */
+
+  /* For Firefox */
+  scrollbar-width: none;
+
+  /* For Internet Explorer & Edge */
+  -ms-overflow-style: none;
+}
+
+/* For Chrome, Safari, Opera */
+.my-scrollable-div::-webkit-scrollbar {
+  display: none;
 }

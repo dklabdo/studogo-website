@@ -1,41 +1,36 @@
 "use client";
 import React, { useContext, useEffect } from "react";
-import Header from "./components/Header";
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Discover from "./components/Discover";
-import TopSales from "./components/TopSales";
-import Stat from "./components/Stat";
-import AllProduct from "./components/AllProduct";
-import Comment from "./components/Comment";
-import NewProduct from "./components/NewProduct";
-import Features from "./components/Features";
-import Feedback from "./components/Feedback";
-import Footer from "./components/Footer";
+
 import { NextIntlClientProvider } from "next-intl";
 import { AppContext } from "./Provider/AppProvider";
 import Aos from "aos";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Section1 from "./components/Section1";
+import Join from "./components/Join";
+import Feature from "./components/Feature";
+import Feedback from "./components/Feedback";
+import Courses from "./components/Courses";
+import Footer from "./components/Footer";
 
 function page() {
   const { locale, messages } = useContext(AppContext);
   useEffect(() => {
-    Aos.init(); 
+    Aos.init();
   }, []);
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <div dir={locale === "fr" ? "ltr" : "rtl"} className=" w-full  h-dvh   ">
-        <Header />
+      <div dir={locale === "fr" ? "ltr" : "rtl"} className=" w-full overflow-x-hidden  h-dvh   ">
         <Nav />
-        <Hero />
-        <Discover />
-        <TopSales />
-        <Stat />
-        <AllProduct />
-        <Comment />
-        <NewProduct />
-        <Features />
-        <Feedback />
-        <Footer />
+        <div className=" w-full gap-4 mt-20 flex flex-col  ">
+          <Hero />
+          <Section1/>
+          <Join/>
+          <Feature/>
+          <Feedback/>
+          <Courses/>
+          <Footer/>
+        </div>
       </div>
     </NextIntlClientProvider>
   );
